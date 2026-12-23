@@ -18,7 +18,8 @@ const DEMO_USERS = [
   { username: 'bakes_by_bri', email: 'bri@recipebox.dev', password: 'password123', bio: 'Luxury patisserie, sourdough mornings, and global street-food favorites.' },
 ];
 
-const IMG = (slug) => `https://picsum.photos/seed/${slug}/900/700`;
+const RECIPE_PHOTOS = require('./recipePhotos.json');
+const IMG = (title, slug) => RECIPE_PHOTOS[title] || `https://picsum.photos/seed/${slug}/900/700`;
 
 // Compact recipe builder: [title, difficulty, prep, cook, servings, tags, ingredients, description, steps, nutrition]
 // Each ingredient: [name, qty, unit]
@@ -155,7 +156,7 @@ const buildRecipeDocs = (users) =>
       title,
       description,
       author: author._id,
-      images: [{ url: IMG(slugify(title)), publicId: '' }],
+      images: [{ url: IMG(title, slugify(title)), publicId: '' }],
       ingredients: ingredients.map(([name, quantity, unit]) => ({ name: name.toLowerCase(), quantity, unit })),
       instructions,
       tags: tags.map((t) => t.toLowerCase()),
