@@ -284,6 +284,8 @@ h4 {
 
 .search-bar {
   display: flex;
+  flex-direction: row;
+  align-items: center;
   flex-wrap: wrap;
   gap: 10px;
   max-width: none;
@@ -292,12 +294,16 @@ h4 {
 
 .search-bar input,
 .search-bar select {
-  flex: 1 1 150px;
+  flex: 1 1 140px;
+  min-width: 130px;
+  height: 44px;
+  padding: 0 14px;
   background: #fff;
 }
 
 .search-bar__submit {
   flex: 0 0 auto;
+  height: 44px;
   min-width: 120px;
 }
 
