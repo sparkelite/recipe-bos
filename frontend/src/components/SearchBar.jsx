@@ -61,7 +61,9 @@ export default function SearchBar({ onSearch }) {
         <option value="rating">Top rated</option>
         <option value="time">Quickest</option>
       </select>
-      <button type="submit">Search</button>
+      <button type="submit" className="btn-primary search-bar__submit">
+        Explore
+      </button>
     </form>
   );
 }

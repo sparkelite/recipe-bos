@@ -36,29 +36,62 @@ export default function Home() {
 
   return (
     <div className="page home-page">
-      <h1>Discover Recipes</h1>
-      <SearchBar onSearch={handleSearch} />
+      <section className="hero">
+        <div className="hero__eyebrow">The Culinary Archive</div>
+        <h1 className="hero__title">
+          Crafted for <em>Connoisseurs</em> &amp; Home Chefs
+        </h1>
+        <p className="hero__subtitle">
+          Discover signature recipes, curate heirloom cookbooks, and savor dishes shared by a refined community of cooks.
+        </p>
+        <div className="hero__ornament" aria-hidden="true">
+          <span />
+          <i>✦</i>
+          <span />
+        </div>
+      </section>
+
+      <div className="search-shell">
+        <SearchBar onSearch={handleSearch} />
+      </div>
 
       {loading ? (
-        <p>Loading recipes...</p>
+        <div className="status-card">
+          <div className="spinner" aria-hidden="true" />
+          <p>Preparing the royal menu...</p>
+        </div>
       ) : recipes.length === 0 ? (
-        <p>No recipes match those filters. Try loosening a constraint.</p>
+        <div className="status-card">
+          <p>No recipes match those filters. Try loosening a constraint.</p>
+        </div>
       ) : (
         <>
+          <div className="section-heading">
+            <h2>Featured Creations</h2>
+            <span className="section-heading__line" />
+          </div>
           <div className="recipe-grid">
             {recipes.map((r) => (
               <RecipeCard key={r._id} recipe={r} />
             ))}
           </div>
           <div className="pagination">
-            <button disabled={page <= 1} onClick={() => fetchRecipes(filters, page - 1)}>
-              Prev
+            <button
+              className="btn-secondary"
+              disabled={page <= 1}
+              onClick={() => fetchRecipes(filters, page - 1)}
+            >
+              ← Prev
             </button>
-            <span>
+            <span className="pagination__info">
               Page {page} of {totalPages}
             </span>
-            <button disabled={page >= totalPages} onClick={() => fetchRecipes(filters, page + 1)}>
-              Next
+            <button
+              className="btn-secondary"
+              disabled={page >= totalPages}
+              onClick={() => fetchRecipes(filters, page + 1)}
+            >
+              Next →
             </button>
           </div>
         </>
