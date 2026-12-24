@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import api from '../api/api';
+import { useLanguage } from '../context/LanguageContext';
 import SearchBar from '../components/SearchBar';
 import RecipeCard from '../components/RecipeCard';
 
@@ -7,6 +8,7 @@ import RecipeCard from '../components/RecipeCard';
  * Gallery / Grid view + Discovery Engine (Phase 2).
  */
 export default function Home() {
+  const { t } = useLanguage();
   const [recipes, setRecipes] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -24,7 +26,7 @@ export default function Home() {
       setPage(pageNum);
     } catch (err) {
       setRecipes([]);
-      setError('Unable to reach the RecipeBox server right now. Please tap Retry in a moment.');
+      setError('apiError');
     } finally {
       setLoading(false);
     }
@@ -42,13 +44,13 @@ export default function Home() {
   return (
     <div className="page home-page">
       <section className="hero">
-        <div className="hero__eyebrow">The Culinary Archive</div>
+        <div className="hero__eyebrow">{t('heroEyebrow')}</div>
         <h1 className="hero__title">
-          Crafted for <em>Connoisseurs</em> &amp; Home Chefs
+          {t('heroTitleBefore')}
+          <em>{t('heroTitleEm')}</em>
+          {t('heroTitleAfter')}
         </h1>
-        <p className="hero__subtitle">
-          Discover signature recipes, curate heirloom cookbooks, and savor dishes shared by a refined community of cooks.
-        </p>
+        <p className="hero__subtitle">{t('heroSubtitle')}</p>
         <div className="hero__ornament" aria-hidden="true">
           <span />
           <i>✦</i>
@@ -63,23 +65,23 @@ export default function Home() {
       {loading ? (
         <div className="status-card">
           <div className="spinner" aria-hidden="true" />
-          <p>Preparing the royal menu...</p>
+          <p>{t('loadingMenu')}</p>
         </div>
       ) : error ? (
         <div className="status-card">
-          <p>{error}</p>
+          <p>{t(error)}</p>
           <button className="btn-primary" onClick={() => fetchRecipes(filters, page)}>
-            Retry
+            {t('retry')}
           </button>
         </div>
       ) : recipes.length === 0 ? (
         <div className="status-card">
-          <p>No recipes match those filters. Try loosening a constraint.</p>
+          <p>{t('noMatch')}</p>
         </div>
       ) : (
         <>
           <div className="section-heading">
-            <h2>Featured Creations</h2>
+            <h2>{t('featured')}</h2>
             <span className="section-heading__line" />
           </div>
           <div className="recipe-grid">
@@ -93,17 +95,15 @@ export default function Home() {
               disabled={page <= 1}
               onClick={() => fetchRecipes(filters, page - 1)}
             >
-              ← Prev
+              {t('prev')}
             </button>
-            <span className="pagination__info">
-              Page {page} of {totalPages}
-            </span>
+            <span className="pagination__info">{t('pageOf')(page, totalPages)}</span>
             <button
               className="btn-secondary"
               disabled={page >= totalPages}
               onClick={() => fetchRecipes(filters, page + 1)}
             >
-              Next →
+              {t('next')}
             </button>
           </div>
         </>

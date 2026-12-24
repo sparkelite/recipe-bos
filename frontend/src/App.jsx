@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import Home from './pages/Home';
 import Feed from './pages/Feed';
 import RecipeDetail from './pages/RecipeDetail';
@@ -11,7 +12,30 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import './styles/app.css';
 
+function LanguageToggle() {
+  const { lang, setLang } = useLanguage();
+  return (
+    <div className="lang-toggle" role="group" aria-label="Language switcher">
+      <button
+        type="button"
+        className={`lang-toggle__btn ${lang === 'en' ? 'active' : ''}`}
+        onClick={() => setLang('en')}
+      >
+        EN
+      </button>
+      <button
+        type="button"
+        className={`lang-toggle__btn ${lang === 'ta' ? 'active' : ''}`}
+        onClick={() => setLang('ta')}
+      >
+        தமிழ்
+      </button>
+    </div>
+  );
+}
+
 function InstallAppButton() {
+  const { t } = useLanguage();
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [showIosTip, setShowIosTip] = useState(false);
@@ -62,16 +86,13 @@ function InstallAppButton() {
   return (
     <div className="install-wrap">
       <button type="button" className="btn-install" onClick={handleInstall}>
-        <span aria-hidden="true">⬇</span> Install App
+        <span aria-hidden="true">⬇</span> {t('installApp')}
       </button>
       {showIosTip && (
         <div className="ios-tip" role="dialog" aria-label="Install on iPhone">
-          <p>
-            Tap <strong>Share</strong> in Safari, then choose{' '}
-            <strong>Add to Home Screen</strong> to install RecipeBox.
-          </p>
+          <p>{t('iosTip')}</p>
           <button type="button" className="btn-secondary" onClick={() => setShowIosTip(false)}>
-            Got it
+            {t('gotIt')}
           </button>
         </div>
       )}
@@ -80,6 +101,7 @@ function InstallAppButton() {
 }
 
 function NavBar() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   useLocation();
   const loggedIn = !!localStorage.getItem('recipebox_token');
@@ -97,25 +119,26 @@ function NavBar() {
           <span className="brand__text">RecipeBox</span>
         </Link>
         <div className="nav-links">
+          <LanguageToggle />
           <InstallAppButton />
-          <Link to="/" className="nav-desktop">Discover</Link>
-          {loggedIn && <Link to="/feed" className="nav-desktop">Feed</Link>}
-          {loggedIn && <Link to="/cookbooks" className="nav-desktop">Cookbooks</Link>}
-          {loggedIn && <Link to="/planner" className="nav-desktop">Planner</Link>}
+          <Link to="/" className="nav-desktop">{t('discover')}</Link>
+          {loggedIn && <Link to="/feed" className="nav-desktop">{t('feed')}</Link>}
+          {loggedIn && <Link to="/cookbooks" className="nav-desktop">{t('cookbooks')}</Link>}
+          {loggedIn && <Link to="/planner" className="nav-desktop">{t('planner')}</Link>}
           {loggedIn && (
             <Link to="/create" className="nav-cta nav-desktop">
-              + New Recipe
+              {t('newRecipe')}
             </Link>
           )}
           {loggedIn ? (
             <button className="btn-link" onClick={logout}>
-              Log Out
+              {t('logout')}
             </button>
           ) : (
             <>
-              <Link to="/login" className="nav-desktop">Log In</Link>
+              <Link to="/login" className="nav-desktop">{t('login')}</Link>
               <Link to="/register" className="nav-cta">
-                Sign Up
+                {t('signup')}
               </Link>
             </>
           )}
@@ -126,6 +149,7 @@ function NavBar() {
 }
 
 function BottomNav() {
+  const { t } = useLanguage();
   useLocation();
   const loggedIn = !!localStorage.getItem('recipebox_token');
 
@@ -133,36 +157,36 @@ function BottomNav() {
     <nav className="bottom-nav" aria-label="Mobile navigation">
       <NavLink to="/" end className="bottom-nav__item">
         <span className="bottom-nav__icon" aria-hidden="true">⌂</span>
-        <span>Discover</span>
+        <span>{t('discover')}</span>
       </NavLink>
       {loggedIn ? (
         <>
           <NavLink to="/feed" className="bottom-nav__item">
             <span className="bottom-nav__icon" aria-hidden="true">✦</span>
-            <span>Feed</span>
+            <span>{t('feed')}</span>
           </NavLink>
           <NavLink to="/create" className="bottom-nav__item bottom-nav__item--create">
             <span className="bottom-nav__icon" aria-hidden="true">+</span>
-            <span>Create</span>
+            <span>{t('create')}</span>
           </NavLink>
           <NavLink to="/cookbooks" className="bottom-nav__item">
             <span className="bottom-nav__icon" aria-hidden="true">▤</span>
-            <span>Books</span>
+            <span>{t('books')}</span>
           </NavLink>
           <NavLink to="/planner" className="bottom-nav__item">
             <span className="bottom-nav__icon" aria-hidden="true">◫</span>
-            <span>Planner</span>
+            <span>{t('planner')}</span>
           </NavLink>
         </>
       ) : (
         <>
           <NavLink to="/login" className="bottom-nav__item">
             <span className="bottom-nav__icon" aria-hidden="true">◉</span>
-            <span>Log In</span>
+            <span>{t('login')}</span>
           </NavLink>
           <NavLink to="/register" className="bottom-nav__item bottom-nav__item--create">
             <span className="bottom-nav__icon" aria-hidden="true">♛</span>
-            <span>Sign Up</span>
+            <span>{t('signup')}</span>
           </NavLink>
         </>
       )}
@@ -170,33 +194,42 @@ function BottomNav() {
   );
 }
 
+function AppFooter() {
+  const { t } = useLanguage();
+  return (
+    <footer className="app-footer">
+      <div className="app-footer__inner">
+        <span className="brand__text">♛ RecipeBox</span>
+        <span className="app-footer__divider" />
+        <span className="app-footer__note">{t('footerNote')}</span>
+      </div>
+    </footer>
+  );
+}
+
 export default function App() {
   return (
-    <BrowserRouter>
-      <div className="app-shell">
-        <NavBar />
-        <main className="app-main">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/feed" element={<Feed />} />
-            <Route path="/recipes/:id" element={<RecipeDetail />} />
-            <Route path="/create" element={<CreateRecipe />} />
-            <Route path="/cookbooks" element={<Cookbooks />} />
-            <Route path="/planner" element={<MealPlanner />} />
-            <Route path="/users/:id" element={<Profile />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-          </Routes>
-        </main>
-        <footer className="app-footer">
-          <div className="app-footer__inner">
-            <span className="brand__text">♛ RecipeBox</span>
-            <span className="app-footer__divider" />
-            <span className="app-footer__note">Web &amp; Mobile Culinary App</span>
-          </div>
-        </footer>
-        <BottomNav />
-      </div>
-    </BrowserRouter>
+    <LanguageProvider>
+      <BrowserRouter>
+        <div className="app-shell">
+          <NavBar />
+          <main className="app-main">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/feed" element={<Feed />} />
+              <Route path="/recipes/:id" element={<RecipeDetail />} />
+              <Route path="/create" element={<CreateRecipe />} />
+              <Route path="/cookbooks" element={<Cookbooks />} />
+              <Route path="/planner" element={<MealPlanner />} />
+              <Route path="/users/:id" element={<Profile />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+            </Routes>
+          </main>
+          <AppFooter />
+          <BottomNav />
+        </div>
+      </BrowserRouter>
+    </LanguageProvider>
   );
 }

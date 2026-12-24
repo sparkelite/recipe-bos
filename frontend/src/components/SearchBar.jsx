@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 /**
  * Faceted search bar for the Discovery Engine (Phase 2).
- * Emits a filters object matching the /api/recipes query params:
- *   q, ingredients, exclude, tags, difficulty, maxTime, minRating, sort
  */
 export default function SearchBar({ onSearch }) {
+  const { t } = useLanguage();
   const [filters, setFilters] = useState({
     q: '',
     ingredients: '',
@@ -19,7 +19,6 @@ export default function SearchBar({ onSearch }) {
 
   const submit = (e) => {
     e.preventDefault();
-    // Drop empty fields so the query string stays clean.
     const cleaned = Object.fromEntries(Object.entries(filters).filter(([, v]) => v !== ''));
     onSearch(cleaned);
   };
@@ -28,41 +27,41 @@ export default function SearchBar({ onSearch }) {
     <form className="search-bar" onSubmit={submit}>
       <input
         type="text"
-        placeholder="Search recipes..."
+        placeholder={t('searchPlaceholder')}
         value={filters.q}
         onChange={(e) => update('q', e.target.value)}
       />
       <input
         type="text"
-        placeholder="Must include (e.g. chicken, rice)"
+        placeholder={t('mustInclude')}
         value={filters.ingredients}
         onChange={(e) => update('ingredients', e.target.value)}
       />
       <input
         type="text"
-        placeholder="Exclude (e.g. onions)"
+        placeholder={t('exclude')}
         value={filters.exclude}
         onChange={(e) => update('exclude', e.target.value)}
       />
       <select value={filters.difficulty} onChange={(e) => update('difficulty', e.target.value)}>
-        <option value="">Any difficulty</option>
-        <option value="easy">Easy</option>
-        <option value="medium">Medium</option>
-        <option value="hard">Hard</option>
+        <option value="">{t('anyDifficulty')}</option>
+        <option value="easy">{t('easy')}</option>
+        <option value="medium">{t('medium')}</option>
+        <option value="hard">{t('hard')}</option>
       </select>
       <select value={filters.maxTime} onChange={(e) => update('maxTime', e.target.value)}>
-        <option value="">Any time</option>
-        <option value="15">Under 15 min</option>
-        <option value="30">Under 30 min</option>
-        <option value="60">Under 60 min</option>
+        <option value="">{t('anyTime')}</option>
+        <option value="15">{t('under15')}</option>
+        <option value="30">{t('under30')}</option>
+        <option value="60">{t('under60')}</option>
       </select>
       <select value={filters.sort} onChange={(e) => update('sort', e.target.value)}>
-        <option value="newest">Newest</option>
-        <option value="rating">Top rated</option>
-        <option value="time">Quickest</option>
+        <option value="newest">{t('newest')}</option>
+        <option value="rating">{t('topRated')}</option>
+        <option value="time">{t('quickest')}</option>
       </select>
       <button type="submit" className="btn-primary search-bar__submit">
-        Explore
+        {t('explore')}
       </button>
     </form>
   );
