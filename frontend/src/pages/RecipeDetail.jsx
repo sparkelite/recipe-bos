@@ -9,6 +9,10 @@ import {
   localizeTitle,
   localizeUnit,
 } from '../i18n/recipesTa';
+import {
+  localizeDescription,
+  localizeInstructions,
+} from '../i18n/recipeDetailsTa';
 import StarRating from '../components/StarRating';
 import CommentSection from '../components/CommentSection';
 import FollowButton from '../components/FollowButton';
@@ -56,7 +60,7 @@ export default function RecipeDetail() {
           <FollowButton userId={recipe.author?._id} initiallyFollowing={false} />
         </div>
         <StarRating value={recipe.averageRating} count={recipe.ratingCount} interactive onRate={rate} />
-        <p>{recipe.description}</p>
+        <p>{localizeDescription(recipe.title, recipe.description, lang)}</p>
         <div className="recipe-detail__tags">
           {recipe.tags?.map((tag) => (
             <span key={tag} className="tag-chip">
@@ -93,7 +97,7 @@ export default function RecipeDetail() {
         <section>
           <h2>{t('instructions')}</h2>
           <ol>
-            {recipe.instructions.map((step, i) => (
+            {localizeInstructions(recipe.title, recipe.instructions, lang).map((step, i) => (
               <li key={i}>{step}</li>
             ))}
           </ol>
