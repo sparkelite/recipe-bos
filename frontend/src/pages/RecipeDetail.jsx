@@ -16,11 +16,14 @@ import {
 import StarRating from '../components/StarRating';
 import CommentSection from '../components/CommentSection';
 import FollowButton from '../components/FollowButton';
+import VoiceAssistant from '../components/VoiceAssistant';
 
 export default function RecipeDetail() {
   const { id } = useParams();
   const { lang, t } = useLanguage();
   const [recipe, setRecipe] = useState(null);
+  const [activeStep, setActiveStep] = useState(-1);
+  const [voiceTrigger, setVoiceTrigger] = useState(null);
 
   useEffect(() => {
     api.get(`/recipes/${id}`).then(({ data }) => setRecipe(data));
@@ -41,6 +44,16 @@ export default function RecipeDetail() {
   }
 
   const displayTitle = localizeTitle(recipe.title, lang);
+  const displayDescription = localizeDescription(recipe.title, recipe.description, lang);
+  const displayInstructions = localizeInstructions(recipe.title, recipe.instructions, lang);
+  const displayIngredientsForVoice = recipe.ingredients.map(
+    (ing) => `${ing.quantity} ${localizeUnit(ing.unit, lang)} ${localizeIngredient(ing.name, lang)}`
+  );
+
+  const handleStepClick = (index) => {
+    setActiveStep(index);
+    setVoiceTrigger({ index, nonce: Date.now() });
+  };
 
   return (
     <div className="page recipe-detail">
@@ -60,7 +73,7 @@ export default function RecipeDetail() {
           <FollowButton userId={recipe.author?._id} initiallyFollowing={false} />
         </div>
         <StarRating value={recipe.averageRating} count={recipe.ratingCount} interactive onRate={rate} />
-        <p>{localizeDescription(recipe.title, recipe.description, lang)}</p>
+        <p>{displayDescription}</p>
         <div className="recipe-detail__tags">
           {recipe.tags?.map((tag) => (
             <span key={tag} className="tag-chip">
@@ -79,6 +92,18 @@ export default function RecipeDetail() {
         </div>
       </div>
 
+      <VoiceAssistant
+        title={displayTitle}
+        description={displayDescription}
+        ingredients={displayIngredientsForVoice}
+        steps={displayInstructions}
+        activeStep={activeStep}
+        onStepChange={setActiveStep}
+        externalTrigger={voiceTrigger}
+        lang={lang}
+        t={t}
+      />
+
       <div className="recipe-detail__body">
         <section>
           <h2>{t('ingredients')}</h2>
@@ -95,10 +120,28 @@ export default function RecipeDetail() {
         </section>
 
         <section>
-          <h2>{t('instructions')}</h2>
-          <ol>
-            {localizeInstructions(recipe.title, recipe.instructions, lang).map((step, i) => (
-              <li key={i}>{step}</li>
+          <div className="instructions-head">
+            <h2>{t('instructions')}</h2>
+            <span className="instructions-hint">🔊 {t('voiceTapToHear')}</span>
+          </div>
+          <ol className="instructions-list">
+            {displayInstructions.map((step, i) => (
+              <li
+                key={i}
+                className={`instruction-step ${activeStep === i ? 'is-active' : ''}`}
+                onClick={() => handleStepClick(i)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleStepClick(i);
+                  }
+                }}
+                aria-label={`${t('voiceListenStep')} ${i + 1}`}
+              >
+                <span>{step}</span>
+              </li>
             ))}
           </ol>
         </section>

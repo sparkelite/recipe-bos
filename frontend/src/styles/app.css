@@ -800,6 +800,298 @@ select:focus {
   line-height: 1.6;
 }
 
+/* --- Royal Hands-Free Voice Cooking Assistant --- */
+.voice-assistant {
+  margin-top: 22px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(201, 162, 75, 0.2), transparent 48%),
+    linear-gradient(155deg, var(--obsidian), var(--velvet));
+  border: 1px solid rgba(226, 197, 120, 0.45);
+  box-shadow: var(--shadow-md);
+  color: var(--ivory);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.voice-assistant.is-active {
+  border-color: var(--gold-light);
+  box-shadow: 0 14px 36px rgba(18, 13, 23, 0.35), 0 0 0 1px rgba(226, 197, 120, 0.35);
+}
+
+.voice-assistant__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.voice-assistant__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.voice-orb {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-deep));
+  color: var(--obsidian);
+  flex-shrink: 0;
+  box-shadow: 0 0 18px rgba(201, 162, 75, 0.36);
+}
+
+.voice-orb.pulse {
+  animation: voicePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes voicePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(226, 197, 120, 0.55);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 12px rgba(226, 197, 120, 0);
+  }
+}
+
+.voice-assistant__title {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #fdf9f0;
+}
+
+.voice-assistant__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  color: var(--gold-light);
+  margin-top: 2px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(246, 241, 231, 0.45);
+}
+
+.status-dot.speaking {
+  background: #59d999;
+  box-shadow: 0 0 8px rgba(89, 217, 153, 0.7);
+}
+
+.status-dot.paused {
+  background: #f3c45f;
+}
+
+.status-dot.mic {
+  background: #ff6b81;
+  box-shadow: 0 0 10px rgba(255, 107, 129, 0.85);
+}
+
+.voice-assistant__options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.voice-speed,
+.voice-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  color: rgba(246, 241, 231, 0.86);
+  margin: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.voice-speed select {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 197, 120, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--gold-light);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.voice-speed select option {
+  background: var(--obsidian);
+  color: var(--ivory);
+}
+
+.voice-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.voice-assistant__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.voice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 197, 120, 0.36);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ivory);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.voice-btn:hover:not(:disabled) {
+  background: rgba(226, 197, 120, 0.2);
+  border-color: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+.voice-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.voice-btn--primary {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--obsidian);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.voice-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #f3df9b, var(--gold-light));
+  color: var(--obsidian);
+}
+
+.voice-btn--mic.is-listening {
+  background: rgba(220, 53, 86, 0.28);
+  border-color: #ff8ca0;
+  color: #ffe3e8;
+}
+
+.voice-assistant__caption {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 3px solid var(--gold);
+}
+
+.voice-caption__spoken {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #fdf9f0;
+}
+
+.voice-caption__heard {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: var(--gold-light);
+}
+
+.voice-assistant__note {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: #f6d59a;
+}
+
+.voice-assistant__hints {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.voice-hints__label {
+  font-size: 0.78rem;
+  color: rgba(246, 241, 231, 0.68);
+  margin-right: 4px;
+}
+
+.voice-hint-chip {
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(226, 197, 120, 0.24);
+  color: rgba(246, 241, 231, 0.85);
+}
+
+.instructions-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.instructions-head h2 {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.instructions-hint {
+  font-size: 0.78rem;
+  color: var(--gold-deep);
+  font-weight: 600;
+}
+
+.instructions-list {
+  padding-left: 22px;
+  margin: 0;
+}
+
+.instruction-step {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.instruction-step:hover {
+  background: #fbf4e1;
+  border-color: rgba(201, 162, 75, 0.35);
+}
+
+.instruction-step.is-active {
+  background: linear-gradient(90deg, #fbf0d1, #fffdf7);
+  border-color: var(--gold);
+  box-shadow: 0 4px 14px rgba(201, 162, 75, 0.2);
+  font-weight: 600;
+  color: var(--obsidian);
+}
+
 .comment-form {
   flex-direction: row;
   max-width: none;
@@ -1261,6 +1553,15 @@ html[lang='ta'] h4 {
 
   .recipe-detail__body {
     grid-template-columns: 1fr;
+  }
+
+  .voice-assistant {
+    padding: 18px 16px;
+  }
+
+  .voice-btn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
   }
 
   .form-row {
