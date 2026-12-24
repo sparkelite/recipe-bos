@@ -144,10 +144,20 @@ export function LanguageProvider({ children }) {
     }
   });
 
+  const [hasChosen, setHasChosen] = useState(() => {
+    try {
+      return localStorage.getItem('recipebox_lang_chosen') === '1';
+    } catch {
+      return true;
+    }
+  });
+
   const setLang = (next) => {
     setLangState(next);
+    setHasChosen(true);
     try {
       localStorage.setItem('recipebox_lang', next);
+      localStorage.setItem('recipebox_lang_chosen', '1');
     } catch {}
   };
 
@@ -160,7 +170,7 @@ export function LanguageProvider({ children }) {
   const t = (key) => (UI[lang] && UI[lang][key] !== undefined ? UI[lang][key] : UI.en[key] ?? key);
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang, t }}>
+    <LanguageContext.Provider value={{ lang, setLang, toggleLang, hasChosen, t }}>
       {children}
     </LanguageContext.Provider>
   );

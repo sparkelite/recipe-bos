@@ -15,21 +15,41 @@ import './styles/app.css';
 function LanguageToggle() {
   const { lang, setLang } = useLanguage();
   return (
-    <div className="lang-toggle" role="group" aria-label="Language switcher">
-      <button
-        type="button"
-        className={`lang-toggle__btn ${lang === 'en' ? 'active' : ''}`}
-        onClick={() => setLang('en')}
+    <label className="lang-select-wrap" aria-label="Select language">
+      <span className="lang-select-icon" aria-hidden="true">🌐</span>
+      <select
+        className="lang-select"
+        value={lang}
+        onChange={(e) => setLang(e.target.value)}
       >
-        EN
-      </button>
-      <button
-        type="button"
-        className={`lang-toggle__btn ${lang === 'ta' ? 'active' : ''}`}
-        onClick={() => setLang('ta')}
-      >
-        தமிழ்
-      </button>
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+      </select>
+    </label>
+  );
+}
+
+function LanguageModal() {
+  const { hasChosen, setLang } = useLanguage();
+  if (hasChosen) return null;
+
+  return (
+    <div className="lang-modal-backdrop" role="dialog" aria-modal="true" aria-label="Choose language">
+      <div className="lang-modal">
+        <div className="lang-modal__crest" aria-hidden="true">♛</div>
+        <h2>Choose Your Language</h2>
+        <p className="lang-modal__ta">உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்</p>
+        <div className="lang-modal__choices">
+          <button type="button" className="lang-choice" onClick={() => setLang('en')}>
+            <strong>English</strong>
+            <span>Explore recipes in English</span>
+          </button>
+          <button type="button" className="lang-choice" onClick={() => setLang('ta')}>
+            <strong>தமிழ்</strong>
+            <span>தமிழில் சமையல் குறிப்புகள்</span>
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -212,6 +232,7 @@ export default function App() {
     <LanguageProvider>
       <BrowserRouter>
         <div className="app-shell">
+          <LanguageModal />
           <NavBar />
           <main className="app-main">
             <Routes>
