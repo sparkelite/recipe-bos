@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
+const { getDbStatus } = require('./config/db');
 
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
@@ -25,7 +26,9 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'RecipeBox API' }));
+app.get('/api/health', (req, res) =>
+  res.json({ status: 'ok', service: 'RecipeBox API', db: getDbStatus() })
+);
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
