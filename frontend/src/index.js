@@ -8,3 +8,10 @@ root.render(
     <App />
   </React.StrictMode>
 );
+
+// Register service worker in production so RecipeBox is installable as a mobile & desktop app (PWA).
+if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}

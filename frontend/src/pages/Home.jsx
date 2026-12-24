@@ -12,14 +12,19 @@ export default function Home() {
   const [totalPages, setTotalPages] = useState(1);
   const [filters, setFilters] = useState({});
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   const fetchRecipes = async (query = filters, pageNum = 1) => {
     setLoading(true);
+    setError('');
     try {
       const { data } = await api.get('/recipes', { params: { ...query, page: pageNum } });
-      setRecipes(data.recipes);
-      setTotalPages(data.totalPages);
+      setRecipes(data.recipes || []);
+      setTotalPages(data.totalPages || 1);
       setPage(pageNum);
+    } catch (err) {
+      setRecipes([]);
+      setError('Unable to reach the RecipeBox server right now. Please tap Retry in a moment.');
     } finally {
       setLoading(false);
     }
@@ -59,6 +64,13 @@ export default function Home() {
         <div className="status-card">
           <div className="spinner" aria-hidden="true" />
           <p>Preparing the royal menu...</p>
+        </div>
+      ) : error ? (
+        <div className="status-card">
+          <p>{error}</p>
+          <button className="btn-primary" onClick={() => fetchRecipes(filters, page)}>
+            Retry
+          </button>
         </div>
       ) : recipes.length === 0 ? (
         <div className="status-card">

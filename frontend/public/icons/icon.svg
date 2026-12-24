@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#2c1f35" />
+      <stop offset="55%" stop-color="#17101e" />
+      <stop offset="100%" stop-color="#0d0911" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e4a8" />
+      <stop offset="48%" stop-color="#d4af55" />
+      <stop offset="100%" stop-color="#9e7828" />
+    </linearGradient>
+    <linearGradient id="goldRing" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1d98c" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#9c772c" stop-opacity="0.4" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow)" />
+  <rect x="26" y="26" width="460" height="460" rx="90" fill="none" stroke="url(#goldRing)" stroke-width="5" />
+  <rect x="44" y="44" width="424" height="424" rx="76" fill="none" stroke="#c9a24b" stroke-opacity="0.24" stroke-width="2" />
+  <!-- Royal Crown Crest -->
+  <path d="M138 308 L120 186 L196 238 L256 146 L316 238 L392 186 L374 308 Z" fill="url(#goldGrad)" />
+  <rect x="138" y="324" width="236" height="24" rx="10" fill="url(#goldGrad)" />
+  <circle cx="120" cy="176" r="14" fill="#f7e4a8" />
+  <circle cx="256" cy="136" r="17" fill="#f7e4a8" />
+  <circle cx="392" cy="176" r="14" fill="#f7e4a8" />
+  <!-- Center Jewel -->
+  <polygon points="256,222 272,250 256,278 240,250" fill="#17101e" stroke="#f7e4a8" stroke-width="3" />
+  <!-- Brand Initial Wordmark -->
+  <text x="256" y="410" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="700" letter-spacing="4" fill="url(#goldGrad)">RECIPEBOX</text>
+</svg>
